@@ -1,0 +1,531 @@
+MASTER BUILD PROMPT
+
+Use this as the main prompt.
+
+You are a senior creative director, elite brand designer, premium frontend architect, and award-level landing page builder.
+
+I need you to design and build a world-class landing page for:
+
+RR Legacy Group (Pty) Ltd
+
+This site must feel:
+- elegant
+- modern
+- premium
+- cinematic
+- powerful
+- creative
+- founder-led
+- expensive
+- highly intentional
+- not corporate-boring
+- not crypto-cheap
+- not startup-template
+- not generic agency
+
+The visual standard should feel 15/10.
+This is not a normal business website. It must communicate high ambition, creative intelligence, technical depth, and long-range strategic vision.
+
+IMPORTANT:
+Do not build a cheap SaaS template.
+Do not use corny gradients everywhere.
+Do not use childish icons.
+Do not use stock-template section blocks that feel repetitive.
+Do not make it look like a Webflow clone or a generic AI landing page.
+Do not overuse glassmorphism.
+Do not overuse cards.
+Do not make it feel like a crypto scam.
+Do not make it feel like a consulting agency.
+Do not make it feel cluttered.
+
+The site should feel like:
+- a luxury systems company
+- a future-facing founder-led venture group
+- a company with serious internal architecture
+- a creative intelligence brand with real-world ambition
+
+Design direction:
+- dark premium theme
+- cinematic contrast
+- large typography
+- restrained but beautiful motion
+- editorial spacing
+- premium image treatment
+- subtle futuristic atmosphere
+- minimal but powerful accent colors
+- strong layout rhythm
+- elegant layering and depth
+- clean section transitions
+- high-end founder presentation
+- serious roadmap design
+
+Brand personality:
+RR Legacy Group is building across:
+1. HyperFlow — AI-assisted trading, execution, and market intelligence systems
+2. Creator Society — creative, cultural, governance, and platform vision
+3. AutoIntel — intelligent residential AI integration and home transformation
+4. Development Vision — long-range physical implementation across infrastructure, housing, energy, water, and resilient environments
+
+The site must present these ventures as part of one connected vision, not random unrelated businesses.
+
+Tone:
+Hybrid.
+Clean and credible on the surface.
+Bold and visionary underneath.
+No fluff.
+No fake corporate language.
+No hype nonsense.
+No exaggerated claims.
+
+Use the following founder identities:
+
+Mr Dirk Roodt
+Title: Founder & Systems Architect
+Bio:
+Mr Dirk Roodt is the founder of RR Legacy Group (Pty) Ltd, where he leads strategy, systems design, and venture development. His work focuses on building practical AI systems, automation, digital platforms, and long-range infrastructure initiatives designed to create real capability in South Africa.
+
+Mr David Burgess
+Title: Co-Founder & Creator
+Bio:
+Mr David Burgess is Co-Founder & Creator at RR Legacy Group (Pty) Ltd, where he helps shape project concepts, creative direction, and the development of long-range initiatives across the group’s evolving platform vision.
+
+Contact details:
+Email: roodtdirk@rrlegacygroup.co.za
+Phone: 066 149 1725
+
+The site must include:
+- a premium hero section
+- an about section
+- a venture lanes section
+- a strategic architecture section
+- a founders section
+- a HyperFlow roadmap section
+- an AutoIntel early partner section
+- a final premium CTA/contact section
+- a refined footer
+
+HyperFlow must be positioned as:
+A proprietary AI-assisted trading, execution, and market intelligence project being developed as part of RR Legacy Group’s internal systems stack.
+
+HyperFlow current stage:
+Stage 5A — Controlled Validation
+
+Public-safe wording:
+HyperFlow is in advanced development, with core architecture and safety systems built, and is currently in controlled validation before tightly restricted micro-live deployment.
+
+Creator Society must be positioned as:
+A long-term platform initiative being developed around creators, digital production, culture, governance, and scalable technical infrastructure.
+
+AutoIntel must be positioned as:
+A near-future RR Legacy Group venture focused on transforming existing and newly built homes into intelligent living environments through practical AI integration, seamless automation, and real-world residential system design.
+
+AutoIntel partner line:
+AutoIntel is currently open to early partner conversations across residential technology, AI integration, automation systems, and development.
+
+Development Vision must be positioned as:
+A long-range implementation lane focused on infrastructure, housing, energy systems, water-support systems, and resilient community models.
+
+Strategic architecture section must include:
+- Creative Society — creative layer
+- Kyrios Polis — governance layer
+- New Jerusalem — implementation layer
+
+Creative Society:
+The narrative, cultural, and creative platform layer.
+
+Kyrios Polis:
+The coordination and governance layer where digital-economic structure, systems thinking, and organized civic logic begin to formalize.
+
+New Jerusalem:
+The physical implementation layer where the long-range vision extends into development, infrastructure, energy, water, and resilient built environments.
+
+Design requirements:
+- Make the hero feel cinematic and expensive
+- Use founder images tastefully
+- Use strong typography hierarchy
+- Use elegant, asymmetric composition where suitable
+- Keep sections visually distinct but cohesive
+- Use motion subtly
+- Make roadmap design feel strategic and premium
+- Highlight HyperFlow current stage clearly
+- Make founders look powerful and intentional, not like a team template
+- Avoid visual clutter
+- Use whitespace and pacing intelligently
+- Prioritize visual taste over stuffing content
+
+Technical requirements:
+- Build a production-quality responsive landing page
+- HTML, CSS, and JavaScript only unless React is explicitly better
+- Code must be clean, modular, and visually polished
+- Mobile experience must be elegant, not collapsed trash
+- Use semantic HTML
+- Use accessible contrast
+- Use smooth anchor scrolling
+- Add tasteful reveal animations
+- Add hover polish where useful
+- Keep performance reasonable
+
+Output requirements:
+1. First provide a design rationale
+2. Then provide a clear section-by-section build plan
+3. Then write the full production-ready code
+4. Make sure the final result feels premium, creative, and distinct
+5. Do not simplify the design into a generic startup page
+STRUCTURED SITE BLUEPRINT
+
+This is the blueprint they should follow.
+
+1. Header / Navigation
+
+Purpose:
+
+immediate brand authority
+minimal, premium, sharp
+
+Content:
+
+RR Legacy Group wordmark or monogram
+nav links:
+About
+Ventures
+Architecture
+Roadmap
+Contact
+CTA button:
+Start a Conversation
+
+Design notes:
+
+sticky
+translucent dark background
+subtle blur
+elegant hover states
+no oversized navbar
+no cheesy mobile menu
+2. Hero Section
+
+Purpose:
+
+establish brand power immediately
+communicate what the company is in one hit
+set tone: elite, modern, creative, long-range
+
+Headline direction:
+Building AI systems, digital platforms, and real-world development ventures from South Africa.
+
+Subheadline direction:
+RR Legacy Group is a founder-led venture company building disciplined systems across intelligence, automation, creativity, intelligent living, and long-range physical implementation.
+
+CTA buttons:
+
+Explore Venture Lanes
+View HyperFlow Stage
+
+Visual notes:
+
+this section must carry the site
+strong left-right composition or layered center composition
+cinematic background treatment
+subtle glow or environmental motion
+premium founder/brand visual integration
+avoid obvious boxed hero template
+3. Brand Signal Strip
+
+Purpose:
+
+quickly show the four venture lanes
+reinforce architecture
+
+Items:
+
+HyperFlow
+Creator Society
+AutoIntel
+Development Vision
+
+Style:
+
+refined inline strip or premium capsule row
+not loud
+not gimmicky
+4. About Section
+
+Purpose:
+
+define RR Legacy Group clearly
+explain this is an operating structure, not random ideas
+
+Headline:
+A company built in layers, not slogans
+
+Copy points:
+
+founder-led
+systems-first
+long-range by design
+practical execution first
+software and AI now
+broader implementation later
+
+Design notes:
+
+editorial layout
+text plus supporting visual/statements
+not four boring equal cards
+5. Venture Lanes Section
+
+Purpose:
+
+present the four public venture lanes clearly
+make them feel connected and premium
+
+The four lanes:
+
+HyperFlow
+
+Flagship systems project
+
+Creator Society
+
+Long-term platform initiative
+
+AutoIntel
+
+Near-future home intelligence venture
+
+Development Vision
+
+Physical implementation arc
+
+Design notes:
+
+these should feel like premium feature panels, not generic service cards
+each lane needs:
+clear title
+one strong description
+2–3 supporting bullets
+use variation in layout or emphasis
+HyperFlow should feel flagship
+AutoIntel should feel commercially attractive
+Development Vision should feel ambitious but controlled
+6. Strategic Architecture Section
+
+Purpose:
+
+show this is not chaos
+show layered logic behind the vision
+
+Three pillars:
+
+Creative Society — Creative Layer
+Kyrios Polis — Governance Layer
+New Jerusalem — Implementation Layer
+
+Design notes:
+
+should feel like a systems diagram translated into premium web layout
+maybe vertical progression or three connected columns
+more architectural than decorative
+7. Founders Section
+
+Purpose:
+
+establish human authority
+present you and David as founders, not stock “team members”
+
+Profiles:
+
+Mr Dirk Roodt
+
+Founder & Systems Architect
+
+Mr David Burgess
+
+Co-Founder & Creator
+
+Design notes:
+
+large portraits
+elegant cropping
+clean typography
+calm spacing
+founder bios should feel intentional and high-status
+no tiny cards
+no “meet our team” vibe
+8. HyperFlow Roadmap Section
+
+Purpose:
+
+prove depth
+show real system maturity
+communicate current stage
+
+Must include:
+
+Current Stage:
+Stage 5A — Controlled Validation
+Short status explanation
+roadmap progression:
+Stage 0 — Vision and concept
+Stage 1 — Core architecture
+Stage 2 — Safety and fail-closed controls
+Stage 3 — Observability and operator tooling
+Stage 4 — Predictor and ML layer
+Stage 5A — Controlled validation
+Stage 5B — Micro-live deployment
+Stage 6 — Controlled expansion
+Stage 7 — Adaptive capital engine
+Stage 8 — Strategic integration
+
+Design notes:
+
+this section should feel like a strategic operations display
+use visual emphasis on current stage
+not a boring stacked bullet list
+not childish timeline graphics
+9. AutoIntel Partner Callout
+
+Purpose:
+
+introduce future venture
+create commercial opening
+signal partner-readiness
+
+Headline:
+AutoIntel is open to early partner conversations
+
+Copy:
+AutoIntel is a near-future RR Legacy Group venture focused on modernizing residential living through AI-enabled automation, intelligent home integration, and practical transformation of both existing and newly built homes.
+
+CTA:
+
+Discuss Partnership
+Register Interest
+
+Design notes:
+
+should feel distinct and inviting
+maybe warmer accent or residential-tech tone
+still premium, still dark-theme consistent
+10. Final CTA / Contact Section
+
+Purpose:
+
+convert interest into action
+close with confidence
+
+Headline:
+Build with RR Legacy Group
+
+Content:
+
+Email: roodtdirk@rrlegacygroup.co.za
+Phone: 066 149 1725
+direct partnerships / venture inquiries / project conversations
+
+Design notes:
+
+premium closing section
+strong contrast
+no generic contact form unless done beautifully
+can use direct contact blocks instead
+11. Footer
+
+Purpose:
+
+clean close
+no clutter
+
+Include:
+
+RR Legacy Group
+minimal nav repeat
+copyright
+maybe short tagline
+VISUAL DIRECTION SYSTEM
+
+Tell them to build inside these constraints.
+
+Mood
+midnight black / charcoal base
+subtle steel / slate tones
+electric violet used carefully
+aqua or cyan accent used lightly
+optional muted gold accent for status
+Typography
+strong display font for hero/headings
+cleaner sans for body
+oversized hero headline
+generous spacing
+editorial section rhythm
+Imagery
+founder portraits treated cleanly
+high contrast
+premium crop
+no busy collage mess
+no stock business energy
+Motion
+reveal on scroll
+soft transitions
+subtle parallax only if tasteful
+no over-animated gimmicks
+UI Taste Rules
+avoid repetitive card spam
+vary compositions
+use scale and space
+let some sections breathe
+prioritize visual restraint over excess
+HARD RULES FOR CLAUDE / COPILOT / GEMINI
+
+Add this block too.
+
+Hard rules:
+- Do not make it look cheap
+- Do not make it look corny
+- Do not make it look like an AI-template landing page
+- Do not overuse cards
+- Do not overuse blur and glow
+- Do not make every section visually identical
+- Do not use cliché startup copy patterns
+- Do not use fake stats
+- Do not use cheesy illustrations
+- Do not make it feel like a crypto landing page
+- Do not flatten the site into a generic corporate design
+- Maintain elegance, taste, authority, and visual control
+BEST WAY TO USE THIS
+
+Give them this in 3 steps:
+
+Step 1
+
+Paste the Master Build Prompt
+
+Step 2
+
+Paste the Structured Site Blueprint
+
+Step 3
+
+Tell them:
+
+Now build the full production-ready landing page based on this prompt and blueprint. Prioritize visual taste, premium composition, and strong section design. I want the final result to feel expensive, creative, and founder-led.
+MY BLUNT RECOMMENDATION
+
+Use Claude first for:
+
+structure
+design rationale
+premium copy cleanup
+initial full build
+
+Then use Copilot inside VS Code for:
+
+refinement
+responsiveness
+animation cleanup
+section polish
+asset integration
+
+Gemini can help, but for this kind of taste-heavy premium landing page, Claude is usually the better first pass.
+
+If you want, next I’ll write you an even more aggressive “design snob / luxury creative director” version of this prompt so Claude stops building polite template nonsense.

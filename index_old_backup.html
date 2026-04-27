@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RR Legacy Group — Building Systems for South Africa</title>
+  <meta name="description" content="RR Legacy Group is a founder-led South African company building AI systems, digital platforms, and infrastructure-driven ventures with a long-term focus on compute, energy, and water resilience." />
+  <meta name="theme-color" content="#0a0a0a" />
+  <meta property="og:title" content="RR Legacy Group — Building Systems for South Africa" />
+  <meta property="og:description" content="Founder-led systems company building HyperFlow, Creator Society, and a long-term South African infrastructure roadmap." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://dummyimage.com/1200x630/0b0d14/e8ebff&text=RR+Legacy+Group" />
+  <meta property="og:url" content="https://rrlegacygroup.co.za/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0d14;
+      --bg-soft:#0f1320;
+      --card:#111726;
+      --card-2:#131b2d;
+      --text:#e8ebff;
+      --muted:#a9b0c7;
+      --brand:#7c5cff;
+      --brand-2:#05ffe1;
+      --accent:#ffb703;
+      --line:rgba(255,255,255,.08);
+      --radius:22px;
+      --shadow:0 12px 40px rgba(0,0,0,.28);
+      --max:1180px;
+      color-scheme:dark;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(1000px 700px at 100% -10%, rgba(124,92,255,.20), transparent 60%),
+        radial-gradient(900px 700px at -10% 15%, rgba(5,255,225,.10), transparent 60%),
+        linear-gradient(180deg, #0b0d14 0%, #090b12 100%);
+      line-height:1.6;
+      overflow-x:hidden;
+    }
+    .grid-bg::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      z-index:-1;
+      background:
+        linear-gradient(to right, rgba(255,255,255,.035) 1px, transparent 1px) 0 0/56px 56px,
+        linear-gradient(to bottom, rgba(255,255,255,.035) 1px, transparent 1px) 0 0/56px 56px;
+      mask-image:radial-gradient(circle at 50% 35%, #000 50%, transparent 78%);
+      animation:gridShift 30s linear infinite;
+    }
+    @keyframes gridShift{from{transform:translateY(0)}to{transform:translateY(56px)}}
+
+    .container{width:min(var(--max), 92vw); margin-inline:auto}
+    .skip-link{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+    .skip-link:focus{position:fixed;left:16px;top:16px;width:auto;height:auto;z-index:1000;padding:10px 14px;background:#111;border:1px solid var(--line);border-radius:10px}
+
+    header{
+      position:sticky;
+      top:0;
+      z-index:50;
+      backdrop-filter:saturate(150%) blur(10px);
+      background:rgba(9,11,18,.6);
+      border-bottom:1px solid var(--line);
+    }
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .logo{display:flex;align-items:center;gap:.8rem;text-decoration:none;color:inherit}
+    .mark{
+      width:36px;height:36px;border-radius:11px;
+      background:conic-gradient(from 180deg, var(--brand), var(--brand-2), var(--accent), var(--brand));
+      box-shadow:0 0 0 2px rgba(255,255,255,.05), 0 10px 30px rgba(124,92,255,.28);
+    }
+    .title{font-family:"Space Grotesk",Inter,sans-serif;font-weight:800;letter-spacing:.2px}
+    nav a{color:inherit;text-decoration:none}
+    .nav-links{display:flex;align-items:center;gap:18px}
+    .nav-links .muted-link{color:var(--muted)}
+    .menu-btn{display:none}
+
+    .btn{
+      display:inline-flex;align-items:center;gap:.6rem;
+      padding:12px 18px;border-radius:14px;border:1px solid var(--line);
+      background:linear-gradient(180deg, rgba(124,92,255,.18), rgba(124,92,255,.08));
+      color:var(--text);text-decoration:none;font-weight:700;box-shadow:0 0 0 2px rgba(124,92,255,.15), 0 0 30px rgba(124,92,255,.12);
+      transition:transform .18s ease, border-color .18s ease;
+    }
+    .btn:hover{transform:translateY(-1px);border-color:rgba(255,255,255,.15)}
+    .btn-outline{background:rgba(255,255,255,.025);box-shadow:none}
+
+    .mobile-nav{display:none;position:fixed;inset:68px 16px auto 16px;background:rgba(14,18,28,.98);border:1px solid var(--line);border-radius:16px;padding:14px;z-index:60}
+    .mobile-nav.open{display:block}
+    .mobile-nav a{display:block;padding:12px;border-radius:10px;text-decoration:none;color:var(--text)}
+    .mobile-nav a:hover{background:rgba(255,255,255,.04)}
+
+    main section{padding:72px 0}
+    .hero{padding:84px 0 48px}
+    .eyebrow{
+      display:inline-block;padding:6px 12px;border-radius:999px;
+      border:1px solid var(--line);background:rgba(255,255,255,.025);
+      color:var(--muted);font-weight:700;font-size:.92rem;
+    }
+    h1,h2,h3,h4{margin:0}
+    h1{
+      font-family:"Space Grotesk",Inter,sans-serif;
+      font-weight:900;
+      font-size:clamp(2.2rem, 3.4vw + 1rem, 4.8rem);
+      line-height:1.03;
+      margin:16px 0;
+      max-width:1000px;
+    }
+    .hero-gradient{
+      background:linear-gradient(90deg,var(--brand),var(--brand-2));
+      -webkit-background-clip:text;background-clip:text;color:transparent;
+    }
+    .lead{
+      font-size:clamp(1rem, 1vw + .7rem, 1.22rem);
+      color:var(--muted);
+      max-width:900px;
+    }
+    .hero-cta,.button-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+    .chips{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+    .chip{padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid var(--line);color:var(--muted)}
+
+    .section-head{margin-bottom:18px}
+    h2{
+      font-family:"Space Grotesk",Inter,sans-serif;
+      font-weight:800;
+      font-size:clamp(1.5rem, 1.7vw + .8rem, 2.3rem);
+      margin-bottom:10px;
+    }
+    .section-lead{color:var(--muted);max-width:920px}
+
+    .grid{display:grid;gap:18px}
+    .cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+
+    .card{
+      position:relative;
+      padding:24px;
+      border-radius:var(--radius);
+      background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.025));
+      border:1px solid var(--line);
+      box-shadow:var(--shadow);
+      transition:transform .18s ease, border-color .18s ease;
+    }
+    .card:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.14)}
+    .card h3{font-size:1.18rem;font-weight:800;margin-bottom:6px}
+    .muted{color:var(--muted)}
+    .label{display:inline-block;margin-bottom:10px;padding:6px 10px;border-radius:999px;background:rgba(124,92,255,.12);border:1px solid rgba(124,92,255,.2);color:#d9d1ff;font-size:.84rem;font-weight:700}
+
+    .proj-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:10px}
+    .proj-logo{width:42px;height:42px;flex:0 0 42px}
+
+    .team-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+    .person{display:flex;gap:16px;align-items:flex-start}
+    .avatar{
+      width:76px;height:76px;border-radius:16px;display:grid;place-items:center;
+      background:linear-gradient(135deg, rgba(124,92,255,.25), rgba(5,255,225,.22));
+      border:1px solid var(--line);font-weight:900;font-size:1.1rem;flex:0 0 76px;
+    }
+    .role{font-weight:800}
+
+    .timeline{display:grid;gap:16px}
+    .phase{display:grid;grid-template-columns:160px 1fr;gap:16px;align-items:start}
+    .phase-tag{
+      padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.03);
+      border:1px solid var(--line);font-weight:800;color:#ddd7ff;text-align:center;
+    }
+
+    .list{padding-left:18px;margin:10px 0 0}
+    .list li{margin:8px 0;color:var(--muted)}
+
+    footer{padding:38px 0;border-top:1px solid var(--line);color:var(--muted)}
+    .foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+    .reveal{opacity:0;transform:translateY(12px);transition:.6s ease}
+    .reveal.in{opacity:1;transform:none}
+
+    @media (max-width: 980px){
+      .cols-4,.cols-3,.cols-2,.team-grid,.phase{grid-template-columns:1fr}
+      .phase{gap:10px}
+      .phase-tag{text-align:left}
+    }
+    @media (max-width: 860px){
+      .nav-links{display:none}
+      .menu-btn{display:inline-flex}
+    }
+  </style>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "RR Legacy Group (Pty) Ltd",
+      "url": "https://rrlegacygroup.co.za/",
+      "email": "roodtdirk@rrlegacygroup.co.za",
+      "telephone": "+27 66 149 1725",
+      "description": "Founder-led South African company building AI systems, digital platforms, and infrastructure-driven ventures.",
+      "founders": [
+        {"@type":"Person","name":"Dirk Cornelius"},
+        {"@type":"Person","name":"David Burgess"}
+      ],
+      "knowsAbout": [
+        "AI systems",
+        "automation",
+        "trading technology",
+        "digital platforms",
+        "energy infrastructure",
+        "water resilience"
+      ]
+    }
+  </script>
+</head>
+<body class="grid-bg">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header>
+    <div class="container nav" role="navigation" aria-label="Main">
+      <a class="logo" href="#top" aria-label="RR Legacy Group home">
+        <span class="mark" aria-hidden="true"></span>
+        <span class="title">RR Legacy Group</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary links">
+        <a href="#about" class="muted-link">About</a>
+        <a href="#projects" class="muted-link">Projects</a>
+        <a href="#vision" class="muted-link">Vision</a>
+        <a href="#roadmap" class="muted-link">Roadmap</a>
+        <a href="#contact" class="btn">Contact</a>
+      </nav>
+      <button class="menu-btn btn btn-outline" aria-label="Open menu" onclick="toggleMenu()">Menu</button>
+    </div>
+    <div class="mobile-nav container" id="mnav" aria-label="Mobile navigation">
+      <a href="#about" onclick="toggleMenu(false)">About</a>
+      <a href="#projects" onclick="toggleMenu(false)">Projects</a>
+      <a href="#vision" onclick="toggleMenu(false)">Vision</a>
+      <a href="#roadmap" onclick="toggleMenu(false)">Roadmap</a>
+      <a href="#contact" onclick="toggleMenu(false)">Contact</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero container">
+      <span class="eyebrow">Founder-led systems company • South Africa</span>
+      <h1>Building <span class="hero-gradient">AI systems, digital platforms, and long-range infrastructure ventures</span> from South Africa.</h1>
+      <p class="lead">RR Legacy Group (Pty) Ltd is building practical projects that create capability, generate momentum, and fund larger long-term systems. Our current focus is disciplined execution: software, AI, automation, and platform development that can compound into compute, energy, and water resilience over time.</p>
+      <div class="hero-cta">
+        <a class="btn" href="#projects">View Projects</a>
+        <a class="btn btn-outline" href="#roadmap">See Roadmap</a>
+      </div>
+      <div class="chips" aria-label="Current focus areas">
+        <span class="chip">HyperFlow</span>
+        <span class="chip">Creator Society</span>
+        <span class="chip">AI Systems</span>
+        <span class="chip">Compute Infrastructure</span>
+        <span class="chip">Energy + Water Roadmap</span>
+      </div>
+    </section>
+
+    <section id="about" class="container reveal">
+      <div class="section-head">
+        <h2>What RR Legacy Group is building</h2>
+        <p class="section-lead">This is not a broad marketing shell. It is a focused operating vehicle. RR Legacy Group is the structure under which we build projects, compound technical capability, and move toward larger infrastructure outcomes in a staged way.</p>
+      </div>
+      <div class="grid cols-3">
+        <article class="card">
+          <span class="label">Current execution</span>
+          <h3>Software, AI, and systems</h3>
+          <p class="muted">We are building practical digital systems first: tools, automation, AI-assisted workflows, and internal technology with real operational use.</p>
+        </article>
+        <article class="card">
+          <span class="label">Capital engine</span>
+          <h3>Projects that fund expansion</h3>
+          <p class="muted">The near-term objective is to build projects that strengthen capability and create revenue that can be recycled into infrastructure, compute, and deeper R&amp;D.</p>
+        </article>
+        <article class="card">
+          <span class="label">Long-range mission</span>
+          <h3>South African resilience infrastructure</h3>
+          <p class="muted">The long-term roadmap extends beyond software into processing capacity, energy-backed systems, and water-support infrastructure built for local reality.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="projects" class="container reveal">
+      <div class="section-head">
+        <h2>Active projects</h2>
+        <p class="section-lead">The company site should stay clean and credible. These are the projects that belong on the page now: the projects in motion, and the projects that explain the direction of the company.</p>
+      </div>
+      <div class="grid cols-2">
+        <article class="card">
+          <div class="proj-head">
+            <svg class="proj-logo" viewBox="0 0 64 64" aria-hidden="true">
+              <defs><linearGradient id="hf" x1="0" x2="1"><stop stop-color="#7c5cff"/><stop offset="1" stop-color="#05ffe1"/></linearGradient></defs>
+              <rect x="10" y="12" width="44" height="40" rx="12" fill="url(#hf)" opacity=".14"/>
+              <path d="M20 39l8-14 8 10 8-16" stroke="url(#hf)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            </svg>
+            <div>
+              <h3>HyperFlow</h3>
+              <p class="muted">A proprietary AI-assisted trading, execution, and market intelligence project being developed as part of RR Legacy Group’s internal systems stack.</p>
+            </div>
+          </div>
+          <ul class="list">
+            <li>Focused on disciplined automation, market analysis, and execution infrastructure.</li>
+            <li>Being developed to strengthen internal technical capability and long-term capital efficiency.</li>
+            <li>Positioned as a systems project, not public hype and not a promise machine.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="proj-head">
+            <svg class="proj-logo" viewBox="0 0 64 64" aria-hidden="true">
+              <defs><linearGradient id="cs" x1="0" x2="1"><stop stop-color="#05ffe1"/><stop offset="1" stop-color="#ffb703"/></linearGradient></defs>
+              <rect x="10" y="10" width="44" height="44" rx="14" fill="url(#cs)" opacity=".14"/>
+              <path d="M20 38c5-9 19-9 24 0M24 28c3-5 13-5 16 0" stroke="url(#cs)" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+            </svg>
+            <div>
+              <h3>Creator Society</h3>
+              <p class="muted">A long-term platform initiative aimed at creators, builders, digital production, and AI-enabled infrastructure for making and publishing at scale.</p>
+            </div>
+          </div>
+          <ul class="list">
+            <li>Intended to become a platform layer, not just a content brand.</li>
+            <li>Designed to connect creation, systems, and scalable technical infrastructure.</li>
+            <li>Will later expand into a larger roadmap with its own dedicated materials.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="vision" class="container reveal">
+      <div class="section-head">
+        <h2>Long-term vision</h2>
+        <p class="section-lead">The core idea is simple: build real systems first, use those systems to create momentum, and then reinvest into infrastructure that matters. The sequence matters more than the size of the vision.</p>
+      </div>
+      <div class="grid cols-2">
+        <article class="card">
+          <h3>Why HyperFlow matters inside the bigger picture</h3>
+          <p class="muted">HyperFlow is part of the capability layer. It is one of the projects intended to sharpen internal AI, automation, decision-support, and execution systems. The point is not just financial output. The point is building a serious technical engine that can support wider projects over time.</p>
+        </article>
+        <article class="card">
+          <h3>The South Africa roadmap</h3>
+          <p class="muted">The broader mission is to help build stronger local systems: compute capacity, processing infrastructure, energy-linked operations, and water-support systems that can be developed in stages rather than as empty promises.</p>
+        </article>
+      </div>
+      <div class="grid cols-3" style="margin-top:18px">
+        <article class="card">
+          <span class="label">AI + Compute</span>
+          <h3>Build technical processing capacity</h3>
+          <p class="muted">Develop internal AI systems and, over time, build the compute and server environments needed to run larger processing workloads properly.</p>
+        </article>
+        <article class="card">
+          <span class="label">Energy</span>
+          <h3>Support energy-backed infrastructure</h3>
+          <p class="muted">Move toward energy-linked infrastructure that can support operational systems, computing environments, and more resilient local capacity.</p>
+        </article>
+        <article class="card">
+          <span class="label">Water</span>
+          <h3>Enable water-support systems</h3>
+          <p class="muted">Advance toward water cleaning and treatment infrastructure where energy, cooling, and operational systems can be tied together responsibly and practically.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="team" class="container reveal">
+      <div class="section-head">
+        <h2>Founders</h2>
+        <p class="section-lead">Keep this section tight. Two people. Clear roles. No extra noise.</p>
+      </div>
+      <div class="team-grid">
+        <article class="card">
+          <div class="person">
+            <div class="avatar" aria-hidden="true">DC</div>
+            <div>
+              <div class="role">Dirk Cornelius</div>
+              <div class="muted">Founder • Strategy • Systems • Execution</div>
+              <p class="muted">Founder of RR Legacy Group. Focused on venture design, system architecture, AI-led execution, and turning long-range ideas into staged, workable structures.</p>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="person">
+            <div class="avatar" aria-hidden="true">DB</div>
+            <div>
+              <div class="role">David Burgess</div>
+              <div class="muted">Co-Founder • Product • Technical Development</div>
+              <p class="muted">Co-builder across company projects, with a role in product direction, development work, and pushing projects from concept into tangible execution.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="roadmap" class="container reveal">
+      <div class="section-head">
+        <h2>HyperFlow roadmap</h2>
+        <p class="section-lead">HyperFlow is not in idea stage. The core system exists, the control layer exists, and the project is now in advanced development with controlled validation before broader live expansion.</p>
+      </div>
+      <div class="grid cols-2" style="margin-bottom:18px">
+        <article class="card">
+          <span class="label">Current status</span>
+          <h3>Stage 5A — Controlled validation</h3>
+          <p class="muted">HyperFlow is currently in pre-micro-live hardening. Core architecture, safety gates, execution controls, and observability are already built. The present focus is validation under real conditions, blocker removal, signal-quality review, and live-readiness discipline.</p>
+        </article>
+        <article class="card">
+          <span class="label">What this means</span>
+          <h3>Beyond concept. Not yet scaling.</h3>
+          <p class="muted">The system is already a real operating stack, not a concept deck. It is not yet at wide deployment or aggressive scaling. This phase is about proving reliability, explainability, and operational control before expansion.</p>
+        </article>
+      </div>
+      <div class="timeline">
+        <article class="card phase">
+          <div class="phase-tag">Stage 0</div>
+          <div>
+            <h3>Vision and concept</h3>
+            <p class="muted">Define HyperFlow as an AI-assisted trading and decision-support system with a long-range objective: learn, adapt, control risk, and scale through disciplined system design.</p>
+          </div>
+        </article>
+        <article class="card phase">
+          <div class="phase-tag">Stage 1</div>
+          <div>
+            <h3>Core architecture</h3>
+            <p class="muted">Build the execution foundation: broker abstraction, MT5 integration, paper and demo modes, signal-to-order flow, routing, logging, and test infrastructure.</p>
+          </div>
+        </article>
+        <article class="card phase">
+          <div class="phase-tag">Stage 2</div>
+          <div>
+            <h3>Safety and fail-closed controls</h3>
+            <p class="muted">Implement kill switches, arming controls, trade limits, cooldowns, time windows, broker-policy validation, idempotent execution, reconcilers, and invariant-tested gate enforcement.</p>
+          </div>
+        </article>
+        <article class="card phase">
+          <div class="phase-tag">Stage 3</div>
+          <div>
+            <h3>Observability and operator tooling</h3>
+            <p class="muted">Build the desktop control layer: dashboards, launcher controls, log visibility, gate-reason tracking, process handling, and better post-run diagnostics.</p>
+          </div>
+        </article>
+        <article class="card phase">
+          <div class="phase-tag">Stage 4</div>
+          <div>
+            <h3>Predictor and ML layer</h3>
+            <p class="muted">Add directional prediction, feature engineering, trust scoring, calibration, walk-forward training, segmented model logic, and predictor-aware execution gates.</p>
+          </div>
+        </article>
+        <article class="card phase">
+          <div class="phase-tag">Stage 5A</div>
+          <div>
+            <h3>Controlled validation</h3>
+            <p class="muted">Current stage. Validate real-condition behavior, clean up input-quality problems, remove blockers, refine confidence logic, verify market-data freshness, and harden the system for first constrained live exposure.</p>
+          </div>
+        </article>
+        <article class="card phase">
+          <div class="phase-tag">Stage 5B</div>
+          <div>
+            <h3>Micro-live deployment</h3>
+            <p class="muted">Next stage. Run tightly restricted live deployment with minimal lot sizes, strict caps, short sessions, full journal review, and hard risk controls.</p>
+          </div>
+        </article>
+        <article class="card phase">
+          <div class="phase-tag">Stage 6</div>
+          <div>
+            <h3>Controlled expansion</h3>
+            <p class="muted">Increase scope carefully: more session exposure, more trade frequency, possible symbol expansion, and continued performance review against real operating data.</p>
+          </div>
+        </article>
+        <article class="card phase">
+          <div class="phase-tag">Stage 7</div>
+          <div>
+            <h3>Adaptive capital engine</h3>
+            <p class="muted">Develop deeper regime awareness, adaptive sizing, stronger meta-controller logic, better allocation decisions, and broader capital management behavior.</p>
+          </div>
+        </article>
+        <article class="card phase">
+          <div class="phase-tag">Stage 8</div>
+          <div>
+            <h3>Strategic integration</h3>
+            <p class="muted">Use HyperFlow as one of the internal engines that strengthens RR Legacy Group’s broader capability across AI, compute, infrastructure, and long-term venture development.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="container reveal">
+      <div class="grid cols-2" style="align-items:start">
+        <article>
+          <div class="section-head">
+            <h2>Contact RR Legacy Group</h2>
+            <p class="section-lead">Use the landing page to make the company legible. Then you can spin out the deeper project material into PDFs, roadmap packs, and separate pages later.</p>
+          </div>
+          <div class="card">
+            <p style="margin:0"><strong>Email:</strong> <a href="mailto:roodtdirk@rrlegacygroup.co.za" style="color:inherit">roodtdirk@rrlegacygroup.co.za</a></p>
+            <p style="margin:8px 0 0"><strong>Phone:</strong> <a href="tel:+27661491725" style="color:inherit">+27 66 149 1725</a></p>
+            <p class="muted" style="margin:12px 0 0">Partnerships, project discussions, and direct business inquiries.</p>
+          </div>
+        </article>
+        <article class="card" aria-label="Contact form placeholder">
+          <h3 style="margin-bottom:6px">Send a message</h3>
+          <p class="muted" style="margin-top:0">This is still a static HTML form. Wire it to a form backend or provider when you are ready.</p>
+          <form onsubmit="event.preventDefault(); alert('Thanks — message captured for the next build step.');">
+            <div class="grid" style="gap:10px">
+              <input required aria-label="Your name" placeholder="Your name" style="padding:12px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:#0f1220;color:var(--text)" />
+              <input required type="email" aria-label="Your email" placeholder="Email" style="padding:12px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:#0f1220;color:var(--text)" />
+              <textarea rows="4" aria-label="Message" placeholder="Message" style="padding:12px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:#0f1220;color:var(--text)"></textarea>
+              <button class="btn" type="submit">Submit</button>
+            </div>
+          </form>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot">
+      <div class="logo"><span class="mark" aria-hidden="true"></span><span class="title">RR Legacy Group</span></div>
+      <div class="muted">© <span id="y"></span> RR Legacy Group (Pty) Ltd</div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    function toggleMenu(force){
+      const el = document.getElementById('mnav');
+      const open = force === undefined ? !el.classList.contains('open') : force;
+      el.classList.toggle('open', open);
+    }
+
+    const io = new IntersectionObserver((entries)=>{
+      for(const entry of entries){
+        if(entry.isIntersecting){
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      }
+    }, { threshold: .14 });
+
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  </script>
+</body>
+</html>

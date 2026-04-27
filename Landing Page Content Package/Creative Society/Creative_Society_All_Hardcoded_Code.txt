@@ -1,0 +1,176 @@
+
+// =====================
+// GenesisNFT.sol
+// =====================
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+import "@openzeppelin/contracts/access/Ownable.sol";
+import "erc721a/contracts/ERC721A.sol";
+
+contract GenesisSigil is ERC721A, Ownable {
+    uint256 public maxSupply = 3333;
+    uint256 public mintPrice = 0.05 ether;
+    bool public mintActive = false;
+    string public baseURI;
+    mapping(address => bool) public hasMinted;
+
+    constructor() ERC721A("Genesis Sigil", "SIGIL") {}
+
+    function mint() external payable {
+        require(mintActive, "Mint is closed");
+        require(totalSupply() + 1 <= maxSupply, "Sold out");
+        require(!hasMinted[msg.sender], "1 per address");
+        require(msg.value >= mintPrice, "Insufficient ETH");
+
+        hasMinted[msg.sender] = true;
+        _mint(msg.sender, 1);
+    }
+
+    function toggleMinting() external onlyOwner {
+        mintActive = !mintActive;
+    }
+
+    function setBaseURI(string memory uri) external onlyOwner {
+        baseURI = uri;
+    }
+
+    function _baseURI() internal view override returns (string memory) {
+        return baseURI;
+    }
+
+    function withdraw() external onlyOwner {
+        payable(owner()).transfer(address(this).balance);
+    }
+}
+
+// =====================
+// DAO Governance.sol
+// =====================
+contract SacredDAO {
+    struct Proposal {
+        string title;
+        string vision;
+        string blueprintIPFS;
+        uint256 requestedJUMA;
+        address proposer;
+        uint256 votesFor;
+        uint256 votesAgainst;
+        bool executed;
+        uint256 deadline;
+    }
+
+    mapping(uint256 => Proposal) public proposals;
+    mapping(address => uint256) public votingPower;
+    uint256 public proposalCount;
+
+    function submitProposal(
+        string memory _title,
+        string memory _vision,
+        string memory _blueprintIPFS,
+        uint256 _requestedJUMA
+    ) public {
+        proposalCount++;
+        proposals[proposalCount] = Proposal(
+            _title, _vision, _blueprintIPFS, _requestedJUMA,
+            msg.sender, 0, 0, false, block.timestamp + 7 days
+        );
+    }
+
+    function vote(uint256 _proposalId, bool _support) public {
+        require(block.timestamp < proposals[_proposalId].deadline, "Voting closed");
+        uint256 power = votingPower[msg.sender];
+        require(power > 0, "No power");
+
+        if (_support) {
+            proposals[_proposalId].votesFor += power;
+        } else {
+            proposals[_proposalId].votesAgainst += power;
+        }
+    }
+
+    function executeProposal(uint256 _proposalId) public {
+        Proposal storage p = proposals[_proposalId];
+        require(!p.executed, "Already executed");
+        require(block.timestamp >= p.deadline, "Too early");
+
+        if (p.votesFor > p.votesAgainst) {
+            p.executed = true;
+            // DAO sends funds via treasury logic
+        }
+    }
+
+    function setVotingPower(address _member, uint256 _power) public {
+        votingPower[_member] = _power;
+    }
+}
+
+// =====================
+// MetadataTemplate.json
+// =====================
+{
+  "name": "Genesis Sigil #001",
+  "description": "A Radiant Alchemist of The Creative Society.",
+  "image": "ipfs://Qm.../alchemist001.png",
+  "attributes": [
+    { "trait_type": "Archetype", "value": "Alchemist" },
+    { "trait_type": "Element", "value": "Fire" },
+    { "trait_type": "Tier", "value": "Radiant" },
+    { "trait_type": "Creative Gift", "value": "Transmutation" },
+    { "trait_type": "Blessing", "value": "Early Access" },
+    { "trait_type": "Sigil", "value": "Triangle" }
+  ]
+}
+
+// =====================
+// MintUI.jsx
+// =====================
+import { useState } from 'react';
+import { ethers } from 'ethers';
+
+export default function Mint() {
+  const [wallet, setWallet] = useState(null);
+
+  async function connectWallet() {
+    if (window.ethereum) {
+      const provider = new ethers.providers.Web3Provider(window.ethereum);
+      await provider.send("eth_requestAccounts", []);
+      const signer = provider.getSigner();
+      setWallet(await signer.getAddress());
+    }
+  }
+
+  async function mintNFT() {
+    const provider = new ethers.providers.Web3Provider(window.ethereum);
+    const signer = provider.getSigner();
+    const contract = new ethers.Contract(CONTRACT_ADDRESS, ABI, signer);
+    const tx = await contract.mint({ value: ethers.utils.parseEther("0.05") });
+    await tx.wait();
+  }
+
+  return (
+    <div className="flex flex-col items-center p-8">
+      <h1 className="text-3xl font-bold text-center">Mint Your Genesis Sigil</h1>
+      {!wallet ? (
+        <button onClick={connectWallet} className="btn">Connect Wallet</button>
+      ) : (
+        <button onClick={mintNFT} className="btn">Mint for 0.05 ETH</button>
+      )}
+    </div>
+  );
+}
+
+// =====================
+// Lore Prompts (Creative Inputs)
+// =====================
+// Prompt: “Create a sacred NFT collection featuring five archetypes:
+// Architect, Seer, Alchemist, Artisan, and Poet.
+// Each tied to a natural element and mythic function.”
+
+// Visual Prompts:
+// - Architect: Golden geometry + blueprint grids
+// - Seer: Eye symbol with ether mist and star charts
+// - Alchemist: Fire trails, mercury, gold, and transformation circle
+// - Artisan: Fractal crafts, ink, water waves
+// - Poet: Floating quill, cosmic constellations, scroll fragments
+

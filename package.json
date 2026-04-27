@@ -1,0 +1,13 @@
+{
+  "name": "rr-legacy-group-landing-page",
+  "version": "1.0.0",
+  "description": "Premium landing page for RR Legacy Group (Pty) Ltd",
+  "scripts": {
+    "dev": "live-server --port=3000 --host=localhost --open=index.html",
+    "start": "live-server --port=3000 --host=localhost --open=index.html"
+  },
+  "devDependencies": {
+    "live-server": "^1.2.2",
+    "playwright": "^1.59.1"
+  }
+}
